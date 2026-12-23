@@ -58,3 +58,13 @@ def test_ppg_and_accelerometer_share_the_same_frequencies():
     ppg_bpm, _ = power_spectrum(clean_windows(make_ppg(75), config.PPG_HZ), config.PPG_HZ)
     np.testing.assert_allclose(acc_bpm, ppg_bpm)
     assert abs(acc_bpm[acc_power[0, :, 0].argmax()] - 120) <= 1
+
+
+
+def test_strongest_accelerometer_axis_stays_strongest():
+    time = np.arange(config.WINDOW_LENGTH_S * config.ACC_HZ) / config.ACC_HZ
+    wave = np.sin(2 * np.pi * 2 * time)
+    acc = np.stack([wave, 0.1 * wave, 0 * wave], axis=1)[None, :, :]
+    spread = clean_windows(acc, config.ACC_HZ)[0].std(axis=0)
+    assert spread[0] / spread[1] == pytest.approx(10)
+    assert spread[2] == 0

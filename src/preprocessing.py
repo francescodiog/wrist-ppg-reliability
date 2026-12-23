@@ -11,7 +11,8 @@ def clean_windows(windows, rate):
     centred = windows - windows.mean(axis=1, keepdims=True)
     filtered = sosfiltfilt(sos, centred, axis=1, padlen=2 * rate)
     filtered = filtered - filtered.mean(axis=1, keepdims=True)
-    scale = filtered.std(axis=1, keepdims=True)
+    all_but_window = tuple(range(1, windows.ndim))
+    scale = filtered.std(axis=all_but_window, keepdims=True)
     return np.divide(filtered, scale, out=np.zeros_like(filtered), where=scale > 1e-9)
 
 
