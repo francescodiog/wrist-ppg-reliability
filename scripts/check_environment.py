@@ -8,7 +8,6 @@ MODULES = [
     "sklearn",
     "statsmodels",
     "matplotlib",
-    "yaml",
     "pytest",
 ]
 
