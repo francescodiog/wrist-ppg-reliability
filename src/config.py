@@ -4,6 +4,7 @@ from pathlib import Path
 PROJECT_DIR = Path(__file__).resolve().parents[1]
 ZIP_FILE = PROJECT_DIR / "data" / "data.zip"
 RAW_DIR = PROJECT_DIR / "data" / "raw"
+FIGURE_DIR = PROJECT_DIR / "results" / "figures"
 
 # Dataset
 ZIP_ROOT = "PPG_FieldStudy"
