@@ -3,9 +3,17 @@ import numpy as np
 from src import config
 from src.dataset import load_subject
 
+def valid_intervals(rpeaks):
+
+    times = rpeaks[1:] / config.ECG_HZ
+    intervals = np.diff(rpeaks) / config.ECG_HZ
+    valid = (intervals >= 0.3) & (intervals <= 2.0)
+    return times[valid], intervals[valid]
+
+
 def hr_from_rpeaks(rpeaks, n_windows):
-    beat_times = rpeaks[1:] / config.ECG_HZ
-    beat_hr = 60 * config.ECG_HZ / np.diff(rpeaks)
+    beat_times, intervals = valid_intervals(rpeaks)
+    beat_hr = 60 / intervals
     hr = np.full(n_windows, np.nan)
     for i in range(n_windows):
         start = i * config.WINDOW_SHIFT_S
@@ -14,11 +22,13 @@ def hr_from_rpeaks(rpeaks, n_windows):
             hr[i] = beat_hr[inside].mean()
     return hr
 
+
 def error_at_lag(computed, reference, lag):
     n = len(reference)
     first = computed[max(0, lag): n + min(0, lag)]
     second = reference[max(0, -lag): n - max(0, lag)]
     return np.nanmean(np.abs(first - second))
+
 
 def print_durations(data):
     print("\nSignal     samples     rate  duration (s)")
@@ -52,14 +62,12 @@ def print_values(data):
     missing = sum(int((~np.isfinite(data[name])).sum()) for name in names)
     print(f"\nMissing or infinite values: {missing}")
 
-    # At rest the accelerometer measures only gravity, which is 1 g.
     magnitude = np.linalg.norm(data["acc"], axis=1)
     print(f"Accelerometer shape: {data['acc'].shape}")
     print(f"Accelerometer magnitude, median: {np.median(magnitude):.2f}")
 
 
 def print_activities(data):
-
     activity = data["activity"]
     changes = np.flatnonzero(np.diff(activity)) + 1
     starts = np.r_[0, changes]
