@@ -22,6 +22,11 @@ ECG_HZ = 700
 WINDOW_LENGTH_S = 8
 WINDOW_SHIFT_S = 2
 
+# Filter and spectrum
+BAND_HZ = (0.5, 4.0)      # 30 to 240 bpm
+FILTER_ORDER = 2
+SPECTRUM_LENGTH_S = 60    # windows are zero-padded to 60 s, one point per bpm
+
 # Activity codes
 ACTIVITIES = {
     0: "transition",
