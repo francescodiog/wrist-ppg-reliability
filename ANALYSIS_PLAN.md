@@ -87,4 +87,7 @@ Age, sex and other characteristics are only described.
 - Activity order may be similar across subjects, so activity and time can be confounded.
 - Published values are compared only when windows, validation and use of future samples match.
 
+## Changes
 
+- Calibration starts at the first "sitting" label. In S10 the first 10 minutes contain less than 2 minutes of sitting, so the start of the recording is not a comparable rest period.
+- Added the sensitivity analysis on timing, after finding a delay of about 1.6 s between ECG and wrist PPG at the start of the recording
