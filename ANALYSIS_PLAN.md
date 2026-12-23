@@ -87,6 +87,14 @@ Age, sex and other characteristics are only described.
 - Activity order may be similar across subjects, so activity and time can be confounded.
 - Published values are compared only when windows, validation and use of future samples match.
 
+## Preprocessing
+
+- Activity of a window: the one that covers most of it. Ties with a transition count as transition.
+- Band-pass filter: 0.5-4 Hz, order 2, forwards and backwards inside each 8 s window.
+  It uses no samples outside the window.
+- Spectrum: Hann taper, zero-padding to 60 s, one point per bpm.
+
+
 ## Changes
 
 - Calibration starts at the first "sitting" label. In S10 the first 10 minutes contain less than 2 minutes of sitting, so the start of the recording is not a comparable rest period.
