@@ -41,6 +41,15 @@ PPG_PEAK_HEIGHTS = [0.1, 0.3, 0.5]
 # Memory: the current window and the 15 before it, which start up to 30 s earlier
 MEMORY_WINDOWS = 30 // WINDOW_SHIFT_S + 1
 
+# Gradient boosting
+MODEL_TREES = 200
+LEARNING_RATE = 0.05
+MIN_WINDOWS_PER_LEAF = 100
+INNER_GROUPS = 5
+INNER_WINDOW_STEP = 4             # one window in four: these do not overlap
+MODEL_TARGETS = ["absolute", "correction"]
+MODEL_LEAVES = [7, 31]
+
 # Activity codes
 ACTIVITIES = {
     0: "transition",
