@@ -1,0 +1,10 @@
+activity,subjects,constant,ppg_peak,motion_aware
+transition,15,16.97,20.35,18.91
+sitting,15,29.64,2.66,2.82
+stairs,15,30.62,35.72,34.82
+table_soccer,15,14.2,26.66,25.86
+cycling,15,33.36,27.98,23.14
+driving,15,14.36,11.14,10.62
+lunch,14,13.94,11.37,11.06
+walking,14,15.3,27.04,25.33
+working,14,17.38,7.22,7.14

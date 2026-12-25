@@ -5,6 +5,7 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 ZIP_FILE = PROJECT_DIR / "data" / "data.zip"
 RAW_DIR = PROJECT_DIR / "data" / "raw"
 PROCESSED_DIR = PROJECT_DIR / "data" / "processed"
+PREDICTION_DIR = PROJECT_DIR / "data" / "predictions"
 TABLE_DIR = PROJECT_DIR / "results" / "tables"
 FIGURE_DIR = PROJECT_DIR / "results" / "figures"
 
@@ -27,6 +28,15 @@ BAND_HZ = (0.5, 4.0)      # 30 to 240 bpm
 FILTER_ORDER = 2
 SPECTRUM_LENGTH_S = 60    # windows are zero-padded to 60 s, one point per bpm
 
+# Spectral baselines
+HR_RANGE_BPM = (40, 200)          # an estimate can only fall in this range
+MOTION_TOLERANCE_BPM = 60 / WINDOW_LENGTH_S  # resolution of an 8 s window: 7.5 bpm
+
+# Values tried for method (c). They are chosen on the training subjects only.
+MOTION_THRESHOLDS_G = [0.02, 0.05, 0.1, 0.2]
+ACC_PEAK_HEIGHTS = [0.3, 0.5, 0.7]
+PPG_PEAK_HEIGHTS = [0.1, 0.3, 0.5]
+
 # Activity codes
 ACTIVITIES = {
     0: "transition",
@@ -41,3 +51,5 @@ ACTIVITIES = {
 }
 
 SEED = 42
+
+BOOTSTRAP_SAMPLES = 10_000
