@@ -26,3 +26,5 @@ def power_spectrum(windows, rate):
     bpm = 60 * np.fft.rfftfreq(n_fft, d=1 / rate)
     in_band = (bpm >= 60 * config.BAND_HZ[0]) & (bpm <= 60 * config.BAND_HZ[1])
     return bpm[in_band], power[:, in_band]
+def motion_level(acc_windows):
+    return np.linalg.norm(acc_windows, axis=2).std(axis=1)
