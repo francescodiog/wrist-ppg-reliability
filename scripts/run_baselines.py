@@ -14,8 +14,8 @@ SETTINGS = list(product(config.MOTION_THRESHOLDS_G, config.ACC_PEAK_HEIGHTS,
                         config.PPG_PEAK_HEIGHTS))
 
 
-def estimate_subject(subject):
-    windows = load_windows(subject)
+def estimate_subject(subject, ppg_shift=0):
+    windows = load_windows(subject, ppg_shift)
     bpm, ppg_power = power_spectrum(
         clean_windows(windows["ppg"], config.PPG_HZ), config.PPG_HZ)
     _, acc_power = power_spectrum(

@@ -1,8 +1,7 @@
-
 import numpy as np
 
 from src import config
-from src.windows import cut_windows, label_windows
+from src.windows import cut_windows, label_windows, move_earlier
 
 
 def test_number_of_windows():
@@ -11,7 +10,6 @@ def test_number_of_windows():
 
 
 def test_windows_start_every_two_seconds():
-
     time = np.arange(20 * config.PPG_HZ) / config.PPG_HZ
     windows = cut_windows(time, config.PPG_HZ)
     np.testing.assert_allclose(windows[:, 0], [0, 2, 4, 6, 8, 10, 12])
@@ -28,7 +26,6 @@ def test_ppg_and_accelerometer_cover_the_same_time():
 
 
 def test_activity_is_the_most_common_one():
-
     activity = np.repeat([1, 2], [11 * config.ACTIVITY_HZ, 9 * config.ACTIVITY_HZ])
     main, mixed = label_windows(activity)
     assert main.tolist() == [1, 1, 1, 1, 2, 2, 2]
@@ -40,3 +37,9 @@ def test_tie_with_a_transition_is_a_transition():
     main, mixed = label_windows(activity)
     assert main.tolist() == [0]
     assert mixed.tolist() == [True]
+
+
+def test_move_earlier():
+    signal = np.array([1.0, 2, 3, 4, 5])
+    np.testing.assert_array_equal(move_earlier(signal, 2), [3, 4, 5, 5, 5])
+    np.testing.assert_array_equal(move_earlier(signal, 0), signal)
