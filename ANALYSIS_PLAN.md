@@ -94,8 +94,29 @@ Age, sex and other characteristics are only described.
   It uses no samples outside the window.
 - Spectrum: Hann taper, zero-padding to 60 s, one point per bpm.
 
+## Baseline settings
 
-## Changes
+- Estimates of (b) and (c) can only fall between 40 and 200 bpm.
+- Method (c) rejects PPG peaks within 7.5 bpm of a movement peak, then takes the highest one left.
+  It falls back to (b) if the wrist is almost still or if no credible peak is left.
+- Its three thresholds (motion level, accelerometer peak height, PPG peak height) are chosen
+  among 36 combinations, by the lowest mean MAE over the training subjects of each outer fold.
 
-- Calibration starts at the first "sitting" label. In S10 the first 10 minutes contain less than 2 minutes of sitting, so the start of the recording is not a comparable rest period.
-- Added the sensitivity analysis on timing, after finding a delay of about 1.6 s between ECG and wrist PPG at the start of the recording
+## Model
+
+Four methods are compared. None of them uses future windows.
+
+| | Current window | Current window and previous 30 s |
+|---|---|---|
+| Baseline (c) | estimate of (c) | median of the recent estimates of (c) |
+| Gradient boosting | model 1 | model 2 |
+
+- **Main comparison:** model 2 against (c) with memory. It replaces "(d) against (c)".
+- The length of the memory is fixed at 30 s. No other value is tried.
+- Features: 20 from the current window, plus 6 that summarise the memory. Reference HR and
+  activity are never features.
+- Gradient boosting minimises the absolute error, with 200 trees, learning rate 0.05 and at
+  least 100 windows per leaf. Each training subject has the same total weight.
+- Chosen in the inner loop (5 groups of subjects): target (absolute HR or correction to the
+  spectral peak) and leaves per tree (7 or 31). The inner loop uses one window in four, so
+  these windows do not overlap.

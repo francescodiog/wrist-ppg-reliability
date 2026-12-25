@@ -5,6 +5,7 @@ PROJECT_DIR = Path(__file__).resolve().parents[1]
 ZIP_FILE = PROJECT_DIR / "data" / "data.zip"
 RAW_DIR = PROJECT_DIR / "data" / "raw"
 PROCESSED_DIR = PROJECT_DIR / "data" / "processed"
+FEATURE_FILE = PROJECT_DIR / "data" / "features.pkl"
 PREDICTION_DIR = PROJECT_DIR / "data" / "predictions"
 TABLE_DIR = PROJECT_DIR / "results" / "tables"
 FIGURE_DIR = PROJECT_DIR / "results" / "figures"
@@ -36,6 +37,9 @@ MOTION_TOLERANCE_BPM = 60 / WINDOW_LENGTH_S  # resolution of an 8 s window: 7.5 
 MOTION_THRESHOLDS_G = [0.02, 0.05, 0.1, 0.2]
 ACC_PEAK_HEIGHTS = [0.3, 0.5, 0.7]
 PPG_PEAK_HEIGHTS = [0.1, 0.3, 0.5]
+
+# Memory: the current window and the 15 before it, which start up to 30 s earlier
+MEMORY_WINDOWS = 30 // WINDOW_SHIFT_S + 1
 
 # Activity codes
 ACTIVITIES = {
