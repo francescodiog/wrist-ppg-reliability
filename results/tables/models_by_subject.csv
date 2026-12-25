@@ -1,0 +1,16 @@
+subject,c,c_memory,model_1,model_2,model_1_absolute,model_1_correction,model_2_absolute,model_2_correction,model_1_target,model_1_leaves,model_2_target,model_2_leaves
+S1,11.98,8.67,8.94,7.19,9.23,8.94,7.28,7.19,correction,31,correction,31
+S2,13.63,9.17,6.04,4.83,5.86,6.04,4.83,5.1,correction,31,absolute,31
+S3,11.88,8.68,4.78,4.44,4.64,4.78,4.44,4.31,correction,31,absolute,31
+S4,18.04,14.19,7.41,6.54,7.19,7.41,6.29,6.54,correction,31,correction,31
+S5,36.42,34.73,24.83,20.09,25.89,24.83,20.09,19.46,correction,31,absolute,31
+S6,19.78,17.14,12.34,8.3,12.49,12.34,8.3,8.61,correction,31,absolute,31
+S7,6.33,5.5,3.56,3.22,3.44,3.56,3.17,3.22,correction,31,correction,31
+S8,14.48,9.87,11.77,11.03,11.79,11.77,11.03,11.46,correction,31,absolute,31
+S9,20.67,15.0,9.55,7.99,9.09,9.55,7.99,8.28,correction,31,absolute,31
+S10,12.66,9.53,5.37,4.1,5.21,5.37,4.1,4.34,correction,31,absolute,31
+S11,20.37,20.05,9.33,8.4,9.24,9.33,8.4,8.38,correction,31,absolute,31
+S12,11.93,8.78,15.87,14.33,15.87,14.81,14.33,13.49,absolute,31,absolute,31
+S13,9.52,8.4,4.36,4.24,4.58,4.36,4.24,3.87,correction,31,absolute,31
+S14,12.3,10.24,5.23,4.5,5.13,5.23,4.5,4.38,correction,31,absolute,31
+S15,12.0,9.87,5.34,4.02,5.27,5.34,4.02,4.07,correction,31,absolute,31
