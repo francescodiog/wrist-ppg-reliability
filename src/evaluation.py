@@ -26,3 +26,10 @@ def bootstrap_ci(subject_values):
 def choose_setting(mae, test_subject):
     training = np.delete(mae, test_subject, axis=0)
     return int(training.mean(axis=0).argmin())
+
+
+
+def mae_at_coverage(error, score, coverage):
+    error = np.asarray(error)
+    kept = np.argsort(score, kind="stable")[: max(1, round(coverage * len(error)))]
+    return error[kept].mean()

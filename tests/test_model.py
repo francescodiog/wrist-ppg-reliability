@@ -4,8 +4,7 @@ import pytest
 
 from src import config
 from src.features import add_memory
-from src.model import evaluate_fold, feature_names, subject_weights
-
+from src.model import evaluate_fold, feature_names, predict_error, subject_weights
 
 def make_table(n_subjects=6, n_windows=400):
     rng = np.random.default_rng(config.SEED)
@@ -62,3 +61,14 @@ def test_hr_of_the_test_subject_changes_nothing():
     assert chosen_before == chosen_after
     for target in config.MODEL_TARGETS:
         np.testing.assert_array_equal(before[target], after[target])
+
+
+
+def test_error_prediction_never_uses_the_ecg_of_the_test_subject():
+    table = make_table()
+    estimate = table.loc[table["subject"] == "S1", "ppg_peak"].to_numpy()
+    before = predict_error(table, "S1", estimate, "absolute", 7)
+    table.loc[table["subject"] == "S1", "hr"] = 999
+    after = predict_error(table, "S1", estimate, "absolute", 7)
+    np.testing.assert_array_equal(before[0], after[0])
+    assert before[1] == after[1]

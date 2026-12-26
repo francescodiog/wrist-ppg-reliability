@@ -52,6 +52,10 @@ result. Both versions are also reported for all subjects.
 - **Comparisons:** random rejection and rejection based on motion only.
 - **Secondary:** the full error-coverage curve, and a fixed threshold learned on the training
   subjects, as a real device would need.
+- The model predicts the absolute error of model 2 from the same 26 features, plus the
+  estimate and its distance from the spectral peak. It has 31 leaves per tree, not tuned.
+- Rejecting uncertain windows was already studied on this dataset (arXiv 2306.07730 and
+  arXiv 2612.08719), so this analysis is not presented as new.
 
 ## Recalibration (question 3)
 
@@ -75,11 +79,9 @@ the calibration windows. It needs a reference HR during calibration.
 - **Primary comparisons:** R5 against None, and M5 against R5.
 - The number of subjects who get worse is always reported.
 
-## Sources of error (later analysis)
+## Not done
 
-Mixed-effects model on the mean error per subject and activity, not on single windows.
-The subject is a random effect. Activity, motion and signal quality are fixed effects.
-Age, sex and other characteristics are only described.
+- Mixed-effects model of the error, external test on WESAD and neural network.
 
 ## Limits known in advance
 

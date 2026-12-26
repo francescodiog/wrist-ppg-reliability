@@ -50,6 +50,10 @@ INNER_WINDOW_STEP = 4             # one window in four: these do not overlap
 MODEL_TARGETS = ["absolute", "correction"]
 MODEL_LEAVES = [7, 31]
 
+# Reliability
+RELIABILITY_LEAVES = 31
+MAIN_COVERAGE = 0.8               # part of the windows that is kept
+
 # Activity codes
 ACTIVITIES = {
     0: "transition",

@@ -2,8 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.evaluation import activity_mae, bootstrap_ci, choose_setting, subject_mae
-
+from src.evaluation import (activity_mae, bootstrap_ci, choose_setting,
+                            mae_at_coverage, subject_mae)
 
 def make_table():
     return pd.DataFrame({
@@ -42,3 +42,10 @@ def test_test_subject_does_not_affect_the_chosen_setting():
 
 def test_bootstrap_of_equal_values():
     assert bootstrap_ci([3, 3, 3]) == pytest.approx([3, 3])
+
+
+def test_error_after_rejecting_the_worst_windows():
+    error = [1, 2, 3, 10]
+    assert mae_at_coverage(error, score=[0, 1, 2, 9], coverage=0.75) == 2
+    assert mae_at_coverage(error, score=[9, 2, 1, 0], coverage=0.75) == 5
+    assert mae_at_coverage(error, score=[9, 2, 1, 0], coverage=1) == 4
