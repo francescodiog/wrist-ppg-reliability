@@ -67,7 +67,8 @@ movement gives the same result.
 - **Checks.** Tests on synthetic signals with a known HR, including tests that change the ECG of
   the left-out subject and verify that the estimates stay the same.
 
-The choices and the date and reason of each change are in [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md).
+The details are in [ANALYSIS_PLAN.md](ANALYSIS_PLAN.md), which also says what was decided before
+the results and what was added later.
 Some comparisons were added after seeing the baseline results, and the plan says which ones.
 
 ## Limits
