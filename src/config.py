@@ -54,6 +54,10 @@ MODEL_LEAVES = [7, 31]
 RELIABILITY_LEAVES = 31
 MAIN_COVERAGE = 0.8               # part of the windows that is kept
 
+# Recalibration
+MOVEMENT_CODES = [2, 3, 4, 7]     # stairs, table soccer, cycling, walking
+GAP_S = 60                        # between the calibration and the evaluation
+
 # Activity codes
 ACTIVITIES = {
     0: "transition",

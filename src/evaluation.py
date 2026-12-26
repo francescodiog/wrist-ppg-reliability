@@ -33,3 +33,12 @@ def mae_at_coverage(error, score, coverage):
     error = np.asarray(error)
     kept = np.argsort(score, kind="stable")[: max(1, round(coverage * len(error)))]
     return error[kept].mean()
+
+
+def windows_between(window, start_s, end_s):
+    start = np.asarray(window) * config.WINDOW_SHIFT_S
+    return (start >= start_s) & (start + config.WINDOW_LENGTH_S <= end_s)
+
+
+def personal_offset(hr, estimate, use):
+    return np.median((np.asarray(hr) - np.asarray(estimate))[use])

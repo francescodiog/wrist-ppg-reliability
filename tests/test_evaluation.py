@@ -3,7 +3,8 @@ import pandas as pd
 import pytest
 
 from src.evaluation import (activity_mae, bootstrap_ci, choose_setting,
-                            mae_at_coverage, subject_mae)
+                            mae_at_coverage, personal_offset, subject_mae,
+                            windows_between)
 
 def make_table():
     return pd.DataFrame({
@@ -49,3 +50,14 @@ def test_error_after_rejecting_the_worst_windows():
     assert mae_at_coverage(error, score=[0, 1, 2, 9], coverage=0.75) == 2
     assert mae_at_coverage(error, score=[9, 2, 1, 0], coverage=0.75) == 5
     assert mae_at_coverage(error, score=[9, 2, 1, 0], coverage=1) == 4
+
+
+def test_calibration_uses_only_windows_inside_the_period():
+    # Windows start every 2 s and last 8 s: only those at 10 and 12 s fit in 10-20 s.
+    assert np.flatnonzero(windows_between(np.arange(20), 10, 20)).tolist() == [5, 6]
+
+
+def test_offset_ignores_windows_outside_the_calibration():
+    hr = np.array([60, 60, 60, 200])
+    use = np.array([True, True, True, False])
+    assert personal_offset(hr, np.array([65, 66, 64, 0]), use) == -5
